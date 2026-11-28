@@ -2,6 +2,7 @@
 
 ## 2026-11-28
 
+* **Version**: 0.11.3 in composer.json, with ext-qt `^0.11.3`; nothing else changed.
 * **Fix**: [UI primitives](/architecture/ui-primitives.md): a recording (media with no video) did not play on the `qt` driver on Qt 6.4.2 (Ubuntu 24.04): the player paused it once loaded, and that Qt's GStreamer backend ends a network mp3 at once on the `play()` after such a pause (raw Qt: paused then played, `END_OF_MEDIA` after 0.2 s; not paused, or on the FFmpeg backend, it plays). The pause at load and at the end is for a video's frame: the player makes it only when `hasVideo()`, which reads true at `LOADED` on GStreamer 6.4.2 and on macOS 6.11.2. Checked on Ubuntu 24.04 through `MultimediaVideoPlayer`: a NASA library mp3 plays with sound, an mp4 pauses on its first frame and plays.
 
 * **Fix**: [UI primitives](/architecture/ui-primitives.md): on xcb (Ubuntu 24.04, Qt 6.4.2) the `qt` video stayed where it was drawn while its scroll view scrolled, and played in jerks: `QVideoWidget` embeds a native window. `MultimediaVideoPlayer` draws into a `QGraphicsVideoItem` in a `QGraphicsView` instead (no frame, no focus, no scroll bars, black behind the video; the scene and the item take the view's size on each resize). Needs ext-qt 341733a. Checked in stargazer2 on Ubuntu 24.04: the video scrolls with the page and plays evenly. `tests/Windowless/VideoManagerTest.php`: Qt 6.11.2 offscreen 5 passed, NTS and ZTS.
