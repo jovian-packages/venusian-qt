@@ -56,6 +56,12 @@ jobs:
           chmod +x /usr/local/bin/composer
           composer --version
 
+      # The container runs as root, and Chromium will not start as root with its sandbox on: the
+      # first web view ends the process. Only the Linux cells set the variable, as Qt reads any value.
+      - name: Run Qt WebEngine without its sandbox (Linux)
+        if: runner.os == 'Linux'
+        run: echo "QTWEBENGINE_DISABLE_SANDBOX=1" >> "$GITHUB_ENV"
+
       - name: Refuse a PHP of the wrong thread safety
         env:
           PHP_ZTS: ${{ matrix.ts == 'zts' && '1' || '0' }}

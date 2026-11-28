@@ -2,6 +2,8 @@
 
 ## 2026-11-28
 
+* **CI**: the Linux cells set `QTWEBENGINE_DISABLE_SANDBOX=1`. The `php-qt` container runs as root, and Chromium will not start as root with its sandbox on: the first web view (the `webview` video driver's) ended the PHP process before Pest reported, in both suites. Qt WebEngine reads the variable when it is set at all (`qEnvironmentVariableIsSet`), so the macOS cells leave it unset. `tests/Integration/DropdownIconTest.php` takes its 32 x 32 red icon from `tests/fixtures/red-32.png`; it drew one with GD, which the image's PHP does not have, and its three cases failed there.
+
 * **Version**: 0.11.3 in composer.json, with ext-qt `^0.11.3`; nothing else changed.
 * **Fix**: [UI primitives](/architecture/ui-primitives.md): a recording (media with no video) did not play on the `qt` driver on Qt 6.4.2 (Ubuntu 24.04): the player paused it once loaded, and that Qt's GStreamer backend ends a network mp3 at once on the `play()` after such a pause (raw Qt: paused then played, `END_OF_MEDIA` after 0.2 s; not paused, or on the FFmpeg backend, it plays). The pause at load and at the end is for a video's frame: the player makes it only when `hasVideo()`, which reads true at `LOADED` on GStreamer 6.4.2 and on macOS 6.11.2. Checked on Ubuntu 24.04 through `MultimediaVideoPlayer`: a NASA library mp3 plays with sound, an mp4 pauses on its first frame and plays.
 
