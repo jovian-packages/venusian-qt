@@ -16,6 +16,7 @@ okf_version: "0.2"
 # Design
 
 * [Video](design/video.md) - Approved and built 2026-11-27: TKVideo on Qt through a video manager with drivers in this package, 'qt' (QMediaPlayer) the default and 'webview' (QWebEngineView), three ext-qt bindings to add, what was measured, and the build stages.
+* [Color scheme on Qt before 6.8](design/color-scheme.md) - Approved and built 2026-11-28: applyColorScheme() where Qt has no QStyleHints::setColorScheme(), through the Fusion style and a palette of Qt 6.8's own colors; four ext-qt bindings to add, what was measured on Qt 6.4.2, and the build stages.
 
 # Runbooks
 

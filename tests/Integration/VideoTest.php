@@ -10,7 +10,7 @@ use Surface\Contracts\Toolkits\Mail\Views\VideoFailed;
 use Surface\Contracts\Toolkits\Mail\Views\VideoPlaying;
 
 /*
-| A video on each driver: 'qt' (a QMediaPlayer drawing into a QVideoWidget, with a bar of Qt's
+| A video on each driver: 'qt' (a QMediaPlayer drawing into a QGraphicsVideoItem, with a bar of Qt's
 | own icons while it has controls) and 'webview' (a QWebEngineView showing the media as its
 | document). Every case runs on both. The fixtures are a 1.2 s 160 x 120 H.264 clip and a 1 s
 | AAC tone, played from disk and from PHP's built-in server on 127.0.0.1 with byte ranges

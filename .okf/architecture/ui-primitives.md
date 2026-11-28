@@ -5,7 +5,7 @@ description: The Qt primitives on Topside's TK classes, the native widget each o
 resource: src/UI/
 tags: [qt, primitives]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-11-27T02:00:00Z }
+generated: { by: claude-fable/5.2, at: 2026-11-28T22:10:00Z }
 sources:
   - id: native
     resource: src/UI/Concerns/QtNative.php
@@ -56,7 +56,7 @@ Each extends Topside's class (`TKColumn`, `TKRow`, `TKFixed`, `TKFlow`, `TKLabel
 | `QtListView` | `QListView` painted by a `QPaintDelegate` (`QtItemView`) |
 | `QtCollectionView` | the same, icon mode, wrapping; a click activates |
 | `QtWebView` | `QWebEngineView` (Chromium; ext-qt 1f55bfe). `load()`/`loadHtml()` are `load(QUrl)`/`setHtml(html, QUrl(baseUrl ?? ''))`, `reload()`/`stop()` the view's. `url()`, `title()`, `isLoading()` read the view's `QWebEnginePage` (empty url or title is null). The page's `loadingChanged(QWebEngineLoadingInfo)` ends a load: `LoadSucceededStatus` calls `loaded(url)`, `LoadFailedStatus` calls `failed(url, errorString)` with Qt's text (`net::ERR_NAME_NOT_RESOLVED`); started and stopped post nothing. The callback holds the primitive weakly and is disconnected on release. `supported()` is true |
-| `QtVideo` | the widget of a player from the video manager's driver (`qt.video.driver`): `qt` (the default) a host `QWidget` with a `QVideoWidget` fed by a `QMediaPlayer` and a bar of Qt's theme icons while it has controls; `webview` a `QWebEngineView` showing the media as its document. `QtVideo` keeps no player code; `supported()` is the driver's (`qt`: `QMediaPlayer::isAvailable()`; `webview`: true). See [Video](/design/video.md) for both players' rules. Offscreen Qt's media backend never finishes loading, so `VideoTest` skips there and runs on Cocoa, every case on both drivers |
+| `QtVideo` | the widget of a player from the video manager's driver (`qt.video.driver`): `qt` (the default) a host `QWidget` with a `QGraphicsView` whose scene is one `QGraphicsVideoItem` fed by a `QMediaPlayer` (drawn in the view's viewport, so it scrolls and clips with its parents; the scene and the item follow the view's size; ext-qt 341733a; paused at load and at the end only when the media has video, a recording stays stopped) and a bar of Qt's theme icons by freedesktop name (`media-playback-start`, `media-playback-pause`, `audio-volume-high`, `audio-volume-muted`, the names Qt 6.7's `QIcon\ThemeIcon` stands for, so every Qt 6 takes them), each the style's own `QStyle::standardIcon()` (`MEDIA_PLAY`, `MEDIA_PAUSE`, `MEDIA_VOLUME`, `MEDIA_VOLUME_MUTED`; ext-qt cdd555f) where the icon theme has none, while it has controls; `webview` a `QWebEngineView` showing the media as its document. `QtVideo` keeps no player code; `supported()` is the driver's (`qt`: `QMediaPlayer::isAvailable()`; `webview`: true). See [Video](/design/video.md) for both players' rules. Offscreen Qt's media backend never finishes loading, so `VideoTest` skips there and runs on Cocoa, every case on both drivers |
 | `QtTree` | `QTreeWidget`; a header with no titles gets no height by style sheet (ext-qt binds no `setHeaderHidden`) |
 
 # Settings
@@ -88,7 +88,7 @@ Topside's optional hooks, done with Qt's own API where Qt has one; elsewhere the
 | Button font, colour, alignment | sheet `font-*`, `color`, `text-align` (`QtText`); a set colour wins over the link colour |
 | Button icon | `setIcon(QIcon(QPixmap))` from the file, else `QIcon::fromTheme(symbol)`, else an empty icon; Qt puts it before the label |
 | Button role | DEFAULT: `setDefault(true)`, `setAutoDefault(true)`. Qt clicks a focused default button on Return; outside a `QDialog` an unfocused one is not clicked (Qt's own behaviour, no shortcut added). CANCEL: Qt has no cancel button outside a dialog, so not shown |
-| Search field | `setClearButtonEnabled(true)` and `addAction(QIcon::fromTheme(ThemeIcon::SYSTEM_SEARCH), LEADING_POSITION)` when the theme has the glyph (macOS 15 does); fixed at build |
+| Search field | `setClearButtonEnabled(true)` and `addAction(QIcon::fromTheme('system-search'), LEADING_POSITION)` when the theme has the glyph (macOS 15 does); fixed at build. The name, not `QIcon\ThemeIcon::SYSTEM_SEARCH`: Qt 6.7's `fromTheme(ThemeIcon)` looks up that same name, and Qt before 6.7 has no `ThemeIcon` |
 | Borderless field | `setFrame(false)`, `MAC_SHOW_FOCUS_RECT` off, and sheet `background-color: transparent` (a frameless `QLineEdit` still paints its base colour; seen); false restores all three |
 | Read-only, max length | `setReadOnly()`, `setMaxLength()`; no limit is Qt's 32767. Qt cuts a longer text, from `setMaxLength()` or `setText()`, and signals the cut as `textChanged`: the max length is set inside `write()` (no typing), and both hooks hand topside the field's `text()` through `cutTo()`, so `value()` is what is on screen and nothing is posted |
 | Link colour | `style="color: …"` on the anchor the link builds: a `QLabel` draws anchors in the palette's link colour, not the sheet's; null leaves the palette's |

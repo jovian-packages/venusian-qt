@@ -8,7 +8,6 @@ use QObject;
 use QLineEdit;
 use WeakReference;
 use QLineEdit\EchoMode;
-use QIcon\ThemeIcon;
 use Qt\WidgetAttribute;
 use QLineEdit\ActionPosition;
 use QSizePolicy\Policy;
@@ -123,7 +122,8 @@ class QtTextInput extends TKTextInput implements QtKeepsOwnMargin
     {
         $edit->setClearButtonEnabled(true);
 
-        $glyph = QIcon::fromTheme(ThemeIcon::SYSTEM_SEARCH);
+        // The name QIcon::ThemeIcon::SystemSearch (Qt 6.7) stands for: every Qt 6 takes it.
+        $glyph = QIcon::fromTheme('system-search');
         if (! $glyph->isNull()) {
             $this->search_action = $edit->addAction($glyph, ActionPosition::LEADING_POSITION);
         }
