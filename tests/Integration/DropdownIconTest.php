@@ -7,12 +7,7 @@ use Surface\Contracts\Toolkits\Mail\Views\SelectionChanged;
 /** A 32 x 32 red file. */
 function qtDropdownIconFile(): string
 {
-    $path = sys_get_temp_dir().'/qt-dropdown-icon.png';
-    $image = imagecreatetruecolor(32, 32);
-    imagefill($image, 0, 0, imagecolorallocate($image, 255, 0, 0));
-    imagepng($image, $path);
-
-    return $path;
+    return dirname(__DIR__).'/fixtures/red-32.png';
 }
 
 function qtKindDropdown(): array
