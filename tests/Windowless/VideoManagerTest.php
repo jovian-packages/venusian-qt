@@ -76,6 +76,17 @@ it('refuses a driver it does not know', function (): void {
     expect(fn () => qtVideoManager('nothing')->driver())->toThrow(InvalidArgumentException::class, 'Driver [nothing] not supported.');
 });
 
+it('gives the qt player\'s bar the style\'s own icon where the icon theme has none', function (): void {
+    is_null(QCoreApplication::instance()) && driver()->connect();
+    $media = driver()->video()->driver('qt')->player(qtSilentListener());
+    $icon = fn (string $name, QStyle\StandardPixmap $standard): QIcon => $this->icon($name, $standard);
+
+    expect(QIcon::fromTheme('no-icon-of-this-name')->isNull())->toBeTrue()
+        ->and($icon->call($media, 'no-icon-of-this-name', QStyle\StandardPixmap::MEDIA_PLAY)->isNull())->toBeFalse()
+        ->and($icon->call($media, 'no-icon-of-this-name', QStyle\StandardPixmap::MEDIA_VOLUME_MUTED)->isNull())->toBeFalse();
+    $media->release();
+});
+
 it('gives each built-in driver its player, and says whether it plays', function (): void {
     // A Qt application first, as every widget needs: this suite's, or the driver's own.
     is_null(QCoreApplication::instance()) && driver()->connect();
@@ -86,7 +97,7 @@ it('gives each built-in driver its player, and says whether it plays', function 
 
     expect($media)->toBeInstanceOf(MultimediaVideoPlayer::class)
         ->and($media->widget())->toBeInstanceOf(QWidget::class)
-        ->and($media->picture())->toBeInstanceOf(QVideoWidget::class)
+        ->and($media->picture())->toBeInstanceOf(QGraphicsView::class)
         ->and($qt->supported())->toBe(new QMediaPlayer()->isAvailable())
         ->and($web)->toBeInstanceOf(WebEngineVideoDriver::class)
         ->and($page)->toBeInstanceOf(WebEngineVideoPlayer::class)

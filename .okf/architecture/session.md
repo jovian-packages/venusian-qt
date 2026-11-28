@@ -5,7 +5,7 @@ description: QApplication built once, kept up with no windows, a budgeted dispat
 resource: src/Qt.php
 tags: [qt, session, linux, macos]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-11-26T05:30:00Z }
+generated: { by: claude-opus/5.5, at: 2026-11-28T19:10:00Z }
 sources:
   - id: qt
     resource: src/Qt.php
@@ -25,7 +25,7 @@ Three classes, on Topside's toolkit layer:
 | Class | Extends / implements | Job |
 |---|---|---|
 | `QtAdapterDriver` | `Surface\Toolkits\Drivers\ToolkitAdapterDriver` | refuses without ext-qt; makes the session from [config](/api/config.md); declares `QtWindow` as its window class |
-| `QtSession` | `Surface\Toolkits\ToolkitSession` | builds the `Qt` toolkit once, with the application and desktop file names and the budget timer; then `applyColorScheme()` calls `QStyleHints::setColorScheme()` (`Qt\ColorScheme` dark or light) or `unsetColorScheme()` for system (Qt 6.8; needs ext-qt d8a404d) |
+| `QtSession` | `Surface\Toolkits\ToolkitSession` | builds the `Qt` toolkit once, with the application and desktop file names and the budget timer; then `applyColorScheme()`: where ext-qt has `QStyleHints::setColorScheme()` (Qt 6.8; ext-qt d8a404d) it calls it (`Qt\ColorScheme` dark or light) or `unsetColorScheme()` for system; on an older Qt, dark and light are `QApplication::setStyle('Fusion')` and `setPalette()` with the `qt.palettes` palette of the scheme (ext-qt a0b4555), and system leaves Qt in the system's scheme ([color scheme](/design/color-scheme.md)) |
 | `Qt` | `Surface\Contracts\Toolkits\Toolkit` | the Qt calls below |
 
 The window list and the after-pump settle are Topside's (`ToolkitSession`).[^session]
