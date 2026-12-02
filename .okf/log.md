@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-02
+
+* **New**: [UI primitives](/architecture/ui-primitives.md): `QtCanvas`, a label in a host widget that shows a topside canvas's frame from its memory, registered for `TKCanvas` in `QtAdapterDriver`. Tests: `tests/Windowless/CanvasTest.php` (the driver makes it, its format) and `tests/Integration/CanvasTest.php` (its pixel size and scale, and its size mail: each state once while watched, nothing unwatched, nothing once removed). Whether the scale events reach a child widget is for a run on two screens.
+
 ## 2026-11-28
 
 * **CI**: the Linux cells set `QTWEBENGINE_DISABLE_SANDBOX=1`. The `php-qt` container runs as root, and Chromium will not start as root with its sandbox on: the first web view (the `webview` video driver's) ended the PHP process before Pest reported, in both suites. Qt WebEngine reads the variable when it is set at all (`qEnvironmentVariableIsSet`), so the macOS cells leave it unset. `tests/Integration/DropdownIconTest.php` takes its 32 x 32 red icon from `tests/fixtures/red-32.png`; it drew one with GD, which the image's PHP does not have, and its three cases failed there.
