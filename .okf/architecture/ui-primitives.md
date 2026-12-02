@@ -5,7 +5,7 @@ description: The Qt primitives on Topside's TK classes, the native widget each o
 resource: src/UI/
 tags: [qt, primitives]
 status: draft
-generated: { by: claude-fable/5.2, at: 2026-11-28T22:10:00Z }
+generated: { by: claude-sonnet/5.5, at: 2026-12-02T19:27:39Z }
 sources:
   - id: native
     resource: src/UI/Concerns/QtNative.php
@@ -46,6 +46,7 @@ Each extends Topside's class (`TKColumn`, `TKRow`, `TKFixed`, `TKFlow`, `TKLabel
 | `QtToggleButton` | checkable `QPushButton` |
 | `QtSegmentedControl` | exclusive `QToolButton`s |
 | `QtImage` | `QLabel` over a spacer of the natural size, scaled on resize; a FIT height follows the width |
+| `QtCanvas` | A `QLabel` with `setScaledContents(true)` and size policy Ignored on both axes, in a host `QWidget` with a zero-margin `QGridLayout` and no spacer: the label never asks for its pixmap's size, so the canvas's size is the layout's alone. The host is needed because `QtNative::applySizePolicy()` rewrites the native's size policy on every fill and alignment, which would take Ignored back from a label adopted itself (and a label with a pixmap cannot then be smaller than it). `readPixelSize()` is the host's width and height times `readScale()`, which is the host's `devicePixelRatioF()`; `readFormat()` is premultiplied BGRA (`QImage\Format::ARGB32_PREMULTIPLIED`). `applyMemory()` makes a `QImage` that borrows the memory (address, size, stride), turns it into a `QPixmap` (the one copy), sets the pixmap's device pixel ratio to the scale and sets it on the label; whole frames, the changed rects are not used; the image is not kept (the abstract canvas keeps the memory until the next frame). Its size is heard as any view's is, from the host's Resize events, and a second event filter on the host also calls `sizeChanged()` for `DEVICE_PIXEL_RATIO_CHANGE` and `SCREEN_CHANGE_INTERNAL`, as the window's does, so a change of scale alone is heard; a view that is laid out and never resized posts nothing when its watching starts. |
 | `QtScrollView` | `QScrollArea`, widget resizable; transparent: its viewport and the widget it holds fill no background (`setAutoFillBackground(false)`; `setWidget()` turns it on for the widget, ext-qt 43f9f95), so its container's background shows through; a background set on it is its sheet's, painted behind them |
 | `QtTabView` | `QTabWidget` |
 | `QtSplitView` | `QSplitter`; `splitterMoved` is the user's alone; a resize puts the fraction back |

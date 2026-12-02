@@ -66,7 +66,9 @@ use Jovian\Toolkits\Qt\UI\QtToggleButton;
 use Surface\Contracts\Toolkits\UI\TKSegmentedControl;
 use Jovian\Toolkits\Qt\UI\QtSegmentedControl;
 use Surface\Contracts\Toolkits\UI\TKImage;
+use Surface\Contracts\Toolkits\UI\TKCanvas;
 use Jovian\Toolkits\Qt\UI\QtImage;
+use Jovian\Toolkits\Qt\UI\QtCanvas;
 use Surface\Contracts\Toolkits\UI\TKWebView;
 use Surface\Contracts\Toolkits\UI\TKVideo;
 use Jovian\Toolkits\Qt\UI\QtWebView;
@@ -112,6 +114,7 @@ class QtAdapterDriver extends ToolkitAdapterDriver
         TKTextArea::class => QtTextArea::class,
         TKWebView::class => QtWebView::class,
         TKVideo::class => QtVideo::class,
+        TKCanvas::class => QtCanvas::class,
     ];
 
     private ?QtVideoManager $video = null;
